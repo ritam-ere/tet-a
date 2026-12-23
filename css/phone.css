@@ -120,11 +120,11 @@
 .footer-dark{display:none}
 #footer h2{position:absolute;left:0;right:0;top:calc(446 * var(--u))}
 #footer h2 .pic{width:calc(250 * var(--u))}
-/* строки «AI-компаньон…» на телефоне нет, решение Риты */
-#footer p{display:none}
 .bar{position:static;display:flex;gap:calc(16 * var(--u));height:auto;padding:0 calc(16 * var(--u)) calc(20 * var(--u))}
 .bar .t16{position:relative;left:0;top:0;padding:calc(6 * var(--u)) 0;background:none}
 .bar .t16:first-child{margin-right:auto}
+.bar{flex-wrap:wrap;row-gap:0}
+.bar .fiction{order:1;flex-basis:100%}
 
 /* ——— телефон лёжа: высоты мало, всё мельче и ближе к верху. Тот же порог — window.low в js/stage.js ——— */
 @media (orientation:landscape) and (max-height:500px){

@@ -33,4 +33,5 @@
 .order.sent>.order-done{display:block}
 .order-done p{margin-top:calc(8 * var(--u));overflow-wrap:anywhere}
 .order-to{font-weight:600}
+.order-done .order-note{color:#77746f}
 @media (prefers-reduced-motion:reduce){.order,.order-spark::before{transition:none!important;transform:none}}
