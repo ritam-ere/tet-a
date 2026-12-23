@@ -1,0 +1,10 @@
+/* Уведомление о статистике: карточка того же рода, что окошко предзаказа. Поведение — js/metrika.js */
+.count-note{position:fixed;z-index:99;right:calc(16 * var(--u));top:calc(16 * var(--u));width:calc(270 * var(--u));padding:calc(12 * var(--u)) calc(14 * var(--u));
+  border:max(1px,var(--u)) solid var(--line);border-radius:calc(4 * var(--u));background:var(--note);color:var(--ink);
+  font:500 max(12px,calc(14 * var(--u)))/1.25 "TT Commons Pro";font-stretch:90%;letter-spacing:.005em}
+.count-note[hidden]{display:none}
+.count-note button{margin-top:calc(6 * var(--u));padding:calc(4 * var(--u)) 0;font-weight:600;transition:color .2s}
+.count-note button:hover{color:var(--pink)}
+@media (max-width:960px),(max-width:1100px) and (orientation:portrait){
+  .count-note{left:calc(16 * var(--u));right:calc(16 * var(--u));top:auto;bottom:calc(116 * var(--u));width:auto}
+}

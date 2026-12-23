@@ -21,8 +21,22 @@
 <link rel="stylesheet" href="css/stage.css?v=3">
 <!-- всё для телефона и вертикального планшета; условие отсюда же берут скрипты -->
 <link rel="stylesheet" href="css/phone.css?v=8" media="(max-width:960px),(max-width:1100px) and (orientation:portrait)" data-phone>
+<link rel="stylesheet" href="css/metrika.css?v=1">
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115441866', 'ym');
+
+    ym(115441866, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<!-- /Yandex.Metrika counter -->
 </head>
 <body>
+<noscript><div><img src="https://mc.yandex.ru/watch/115441866" style="position:absolute; left:-9999px;" alt=""></div></noscript>
 <header class="brand">
   <a href="#hero" aria-label="tet-a, наверх"><svg viewBox="0 0 30 54" aria-hidden="true"><path d="M16 47C8.26801 47 2 43.1267 2 27.5C2 11.8733 8.26801 8 16 8C23.732 8 30 10.4041 30 27.5C30 44.5959 23.732 47 16 47Z" fill="black"/><g class="logo-in"><path d="M9.89971 33.6123L17.2929 13.6747C17.7426 12.4785 19.0169 11.5246 20.6114 11.919L21.0463 12.0266C22.6408 12.421 23.3234 13.859 23.1636 15.127L20.409 36.2119C20.8633 36.8627 21.0737 37.7223 20.8765 38.5196L20.4731 40.1503C20.1145 41.5999 18.5324 42.5545 17.0828 42.1959L14.4012 41.5326C14.0388 41.4429 13.7305 41.2898 13.4403 41.0641C13.0782 41.1284 12.7342 41.1202 12.3718 41.0306L10.0525 40.4568C8.60292 40.0983 7.64831 38.5161 8.00689 37.0666L8.41029 35.4358C8.60751 34.6386 9.19439 33.9762 9.89971 33.6123Z"/><circle cx="8.19453" cy="22.3449" r="2.29023"/></g></svg></a>
   <button class="menu" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav" data-invert><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5.06H16.5M4 10.06H16.5M4 15.06H16.5"/></svg></button>
@@ -204,12 +218,12 @@
       <i class="order-spark"></i>
       <form novalidate>
         <h2>Напишем, когда <br>tet-&#8288;a будет готов.</h2>
-        <label class="order-mail"><input type="email" name="email" placeholder="Твоя почта" aria-label="Твоя почта" aria-describedby="order-error" autocomplete="email" spellcheck="false"></label>
+        <label class="order-mail"><input class="ym-disable-keys" type="email" name="email" placeholder="Твоя почта" aria-label="Твоя почта" aria-describedby="order-error" autocomplete="email" spellcheck="false"></label>
         <p class="order-error" id="order-error" role="alert">Кажется, в адресе опечатка.</p>
         <label class="order-test"><input type="checkbox" name="test">Хочу раньше всех попробовать <br>приложение.</label>
         <button class="order-send" type="submit">(отправить)</button>
       </form>
-      <div class="order-done" tabindex="-1"><h2>Заявка принята.</h2><p>Когда tet-&#8288;a будет готов, пришлём письмо на <b class="order-to">твою почту</b>.</p><p class="order-note">Пока это дизайн-фикция: почта никуда не ушла.</p></div>
+      <div class="order-done" tabindex="-1"><h2>Заявка принята.</h2><p>Когда tet-&#8288;a будет готов, пришлём письмо на <b class="order-to ym-hide-content">твою почту</b>.</p><p class="order-note">Пока это дизайн-фикция: почта никуда не ушла.</p></div>
     </div>
   </div>
 </main>
@@ -221,10 +235,15 @@
   <a class="t16" style="--x:1123">Instagram</a>
   <a class="t16" style="--x:1206">Pinterest</a>
 </div>
+<aside class="count-note" aria-label="Статистика посещений" hidden>
+  <p>Считаем посещения через Яндекс Метрику. Она использует cookie и записывает действия на странице, но не твою почту.</p>
+  <button type="button">(понятно)</button>
+</aside>
+<script src="js/metrika.js?v=1"></script>
 <script src="js/stage.js?v=5"></script>
 <script src="js/video.js?v=5"></script>
 <script src="js/ui.js?v=3"></script>
-<script src="js/order.js?v=3"></script>
+<script src="js/order.js?v=4"></script>
 <script src="js/nav.js?v=4"></script>
 <script src="js/hero.js?v=4"></script>
 <script src="js/whiskers.js?v=3"></script>

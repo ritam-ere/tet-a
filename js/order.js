@@ -24,7 +24,7 @@
     el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(true); });
     el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') later(); });
   }
-  cta.addEventListener('click', () => { if (pinned) return show(false); show(true); pinned = true; enter(); });
+  cta.addEventListener('click', () => { if (pinned) return show(false); show(true); pinned = true; enter(); window.goal?.('order_open'); });
   document.addEventListener('pointerdown', e => { if (isOpen() && !root.contains(e.target)) show(false); });
   addEventListener('keydown', e => {
     if (e.key !== 'Escape' || !isOpen()) return;
@@ -33,7 +33,7 @@
   root.addEventListener('focusout', e => { if (e.relatedTarget && !root.contains(e.relatedTarget)) show(false); });
   document.addEventListener('click', e => {
     if (!e.target.closest('[data-order]')) return;
-    e.preventDefault(); test.checked = true; show(true); pinned = true; enter();
+    e.preventDefault(); test.checked = true; show(true); pinned = true; enter(); window.goal?.('order_open');
   });
 
   const wrong = on => { box.classList.toggle('wrong', on); mail.setAttribute('aria-invalid', on); };
@@ -47,6 +47,7 @@
       if (!ok) { box.querySelector('.order-error').textContent = 'Не получилось отправить. Попробуй ещё раз.'; wrong(true); return; }
     }
     box.querySelector('.order-to').textContent = email;   // адрес виден, чтобы заметить опечатку
+    window.goal?.('order_send');   // сама почта в Метрику не передаётся
     box.classList.add('sent'); pinned = true; done.focus({ preventScroll: true });
   });
 })();
