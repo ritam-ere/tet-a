@@ -30,6 +30,9 @@
     const f = video.currentTime * 24 + .5, x = phone.matches ? AIM.filter(a => a[0] <= f).pop()[1] + '% 50%' : '';
     if (video.style.objectPosition !== x) video.style.objectPosition = x;
   };
+  // ролик тяжёлый: начинаем качать, когда до него остаётся полтора экрана, чтобы он не тормозил обложку
+  const ahead = new IntersectionObserver(([e]) => { if (e.isIntersecting) { video.preload = 'auto'; ahead.disconnect(); } }, { rootMargin: '150% 0px' });
+  ahead.observe(box);
   let seen = false;
   const run = () => { if (seen && !calm.matches) video.play().catch(() => {}); else video.pause(); };
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); if (!loop) aim(); }).observe(box);

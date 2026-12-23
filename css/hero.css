@@ -11,3 +11,7 @@
 [data-hero=name] .preorder{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
 @media (prefers-reduced-motion:reduce){.hero-name,.preorder{transition:none!important}}
 em.big{font-style:italic}
+
+/* размытая миниатюра: видна, пока грузится большая обложка */
+.hero-photo{background:url(data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAACQBgCdASowABsAPrVInUmnJCKhMBVdUOAWiUAWI+vpI+FwLsDelwF47O/RnJxcVnjt1fEr81t/IProlQ9AAP74lOdZ32l44awskiIl+3KlTvCz3JLP/VhOhSYDOTqUY2rhNJ41hWvSn83Br1U8J7vzighFDqOHVRd5rvlehNr4UsukX1Jeh1zxB3mxY7BP0VAE8Y7vpXCRgCL+aStbBdBOufFzc5i16PFoiqqgETdtL/G2VyUIh+cqh2Ln3xMZ1xfE3I29gkMreQTbZBZ2dx5BiIwAAA==) 50%/cover}
+@media (max-width:1100px) and (max-aspect-ratio:7/10){.hero-photo{background-image:url(data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAABQBgCdASoYADQAPrVEn0onI6KhsBgMAOAWiWMAyNQ0a8J8WdJZGQKfTHCYPk5K/cuO1DLTdKc22eewAAD+3PqMRvuRlcRG6fv/GVQdKY1MRDJYrPjnanKNWj1xyY99rZ6SS09kPQoBf4SsZ3jz/R2axMYLFd7d2x/H+cFbnC3Rww6ImGhEHi3n9GeTJ1XJTZGp2Xn8CFFYhtl9vF8YGwRgCo3EtxLma2fjsts828SQIeL8CiuvAAAA)}}

@@ -6,7 +6,7 @@
 <title>tet-a</title>
 <link rel="stylesheet" href="css/base.css?v=3">
 <link rel="stylesheet" href="css/ui.css?v=10">
-<link rel="stylesheet" href="css/hero.css?v=4">
+<link rel="stylesheet" href="css/hero.css?v=5">
 <link rel="stylesheet" href="css/research.css?v=2">
 <link rel="stylesheet" href="css/whiskers.css?v=2">
 <link rel="stylesheet" href="css/video.css?v=3">
@@ -43,7 +43,7 @@
   <!-- сцена: эти три экрана сменяются на месте (js/stage.js) -->
   <div class="stage"><div class="stage-pin">
   <section class="hero layer" id="hero" data-frame="../выгрузка апдейты/первый экран">
-    <picture><source media="(max-width:1100px) and (max-aspect-ratio:7/10)" srcset="img/hero-phone.jpg?v=1"><img class="hero-photo" src="img/hero.jpg?v=2" alt="tet-a на глянцевом столе: хромовая крышка, матовое стекло светится изнутри"></picture>
+    <picture><source media="(max-width:1100px) and (max-aspect-ratio:7/10)" srcset="img/hero-phone.webp?v=1"><img class="hero-photo" fetchpriority="high" src="img/hero.webp?v=1" alt="tet-a на глянцевом столе: хромовая крышка, матовое стекло светится изнутри"></picture>
     <!-- тёмный верх фото: над ним меню белеет (js/ui.js) -->
     <i class="hero-sky" data-dark></i>
     <h1 class="hero-title"><img class="pic" src="img/h-hero.svg?v=5" alt="Размышляй вслух и сохраняй невосполнимую часть своей жизни вместе с tet-a" style="--l:405.5;--t:93.3;--w:469;--h:89"></h1>
@@ -117,7 +117,7 @@
   <section class="film" id="video">
     <i class="shot" data-frame="5" style="--s:0"></i><i class="shot" data-frame="6" style="--s:500"></i>
     <!-- монтаж собирает video/montage/cut.py; запускает и останавливает js/video.js -->
-    <div class="film-box" data-dark><video src="video/tet-a.mp4?v=1" poster="video/tet-a.jpg?v=1" muted loop playsinline preload="auto" aria-label="Один день с tet-a: кот, гирлянда из листьев, домик из простыней, снег за окном"></video></div>
+    <div class="film-box" data-dark><video src="video/tet-a.mp4?v=1" poster="video/tet-a.jpg?v=1" muted loop playsinline preload="none" aria-label="Один день с tet-a: кот, гирлянда из листьев, домик из простыней, снег за окном"></video></div>
     <div class="film-text" id="device">
       <p class="t16 wide at film-lead" style="--x:465;--y:383">tet-&#8288;a <span class="film-gap"></span><img class="film-logo" src="img/logo-beige.svg?v=2" alt=""> помещается в ладонь и живёт там, где ты <br>обычно остаёшься наедине с мыслями.</p>
       <p class="t16 wide at " style="--x:465;--y:443"><span class="film-tight">ты размышляешь вслух, а tet-&#8288;a отвечает по-своему:</span> <br>теплеет, светится и мурчит в тон твоего голоса. <br>tet-&#8288;a не живое существо, но старается им стать. <br>он привязывается и всё более чутко различает <br>оттенки твоей речи.</p>
@@ -142,10 +142,10 @@
     </div>
     <!-- четыре корпуса друг на друге, крышка у всех на одном месте; сборка картинок — runway-refs/keys/src/finish.py -->
     <div class="body-stub" data-color="pink">
-      <img src="img/body-steel.jpg?v=3" data-color="steel" alt="tet-a, хромовая крышка и холодный ледяной камень" draggable="false">
-      <img src="img/body-pink.jpg?v=1" data-color="pink" alt="tet-a, прозрачная розовая крышка и ледяной камень" draggable="false">
-      <img src="img/body-beetle.jpg?v=1" data-color="beetle" alt="tet-a, изумрудная крышка с золотистым отливом и зеленоватый камень" draggable="false">
-      <img src="img/body-chocolate.jpg?v=1" data-color="chocolate" alt="tet-a, почти чёрная шоколадная крышка и медовый камень" draggable="false">
+      <img fetchpriority="low" src="img/body-steel.jpg?v=3" data-color="steel" alt="tet-a, хромовая крышка и холодный ледяной камень" draggable="false">
+      <img fetchpriority="low" src="img/body-pink.jpg?v=1" data-color="pink" alt="tet-a, прозрачная розовая крышка и ледяной камень" draggable="false">
+      <img fetchpriority="low" src="img/body-beetle.jpg?v=1" data-color="beetle" alt="tet-a, изумрудная крышка с золотистым отливом и зеленоватый камень" draggable="false">
+      <img fetchpriority="low" src="img/body-chocolate.jpg?v=1" data-color="chocolate" alt="tet-a, почти чёрная шоколадная крышка и медовый камень" draggable="false">
     </div>
   </section>
 
@@ -154,10 +154,10 @@
     <!-- лента едет сама (js/app.js), копия ряда добавляется скриптом -->
     <div class="app-row" tabindex="0" role="group" aria-label="Что умеет приложение">
       <ul class="app-set">
-        <li class="app-card"><img src="img/app-1.png?v=2" alt="экран календаря" draggable="false"><h3 class="h1 app-title">Поиск</h3><p class="t16">Ищи заметки так, как вспоминаешь: по <br>месту, человеку или обрывку фразы. <br>А если помнишь день — открой календарь.</p></li>
-        <li class="app-card"><img src="img/app-2.png?v=2" alt="подборки «Домашнее» и «Планы на лето»" draggable="false"><h3 class="h1 app-title">Подборки</h3><p class="t16">Складывай голоса по темам или людям. <br>Речь близких tet-&#8288;a со временем распознаёт <br>и собирает сам.</p></li>
-        <li class="app-card"><img src="img/app-3.png?v=2" alt="плеер с цветными отрезками на дорожке" draggable="false"><h3 class="h1 app-title">Твои тона</h3><p class="t16">Цвет на дорожке показывает эмоцию <br>в голосе — находи нужное место сразу, <br>без перемотки.</p></li>
-        <li class="app-card"><img src="img/app-4.png?v=2" alt="расшифровка записи текстом" draggable="false"><h3 class="h1 app-title">Расшифровка</h3><p class="t16">Всё сказанное есть и текстом. Прочитай, <br>если слушать себя пока непривычно.</p></li>
+        <li class="app-card"><img fetchpriority="low" src="img/app-1.png?v=2" alt="экран календаря" draggable="false"><h3 class="h1 app-title">Поиск</h3><p class="t16">Ищи заметки так, как вспоминаешь: по <br>месту, человеку или обрывку фразы. <br>А если помнишь день — открой календарь.</p></li>
+        <li class="app-card"><img fetchpriority="low" src="img/app-2.png?v=2" alt="подборки «Домашнее» и «Планы на лето»" draggable="false"><h3 class="h1 app-title">Подборки</h3><p class="t16">Складывай голоса по темам или людям. <br>Речь близких tet-&#8288;a со временем распознаёт <br>и собирает сам.</p></li>
+        <li class="app-card"><img fetchpriority="low" src="img/app-3.png?v=2" alt="плеер с цветными отрезками на дорожке" draggable="false"><h3 class="h1 app-title">Твои тона</h3><p class="t16">Цвет на дорожке показывает эмоцию <br>в голосе — находи нужное место сразу, <br>без перемотки.</p></li>
+        <li class="app-card"><img fetchpriority="low" src="img/app-4.png?v=2" alt="расшифровка записи текстом" draggable="false"><h3 class="h1 app-title">Расшифровка</h3><p class="t16">Всё сказанное есть и текстом. Прочитай, <br>если слушать себя пока непривычно.</p></li>
       </ul>
     </div>
   </section>
@@ -182,7 +182,7 @@
 
   <section class="screen" id="faq" data-frame="11">
     <h2 class="h1 mid" style="--y:200">Часто задаваемые вопросы</h2>
-    <p class="t18 mid" style="--y:245">Не можешь найти ответ на свой вопрос? <br>Пиши нам на почту <a class="mail" href="mailto:teta.ai@gmail.com">teta.ai@gmail.com</a></p>
+    <p class="t18 mid" style="--y:245">Не можешь найти ответ на свой вопрос? <br>Пиши нам на почту <a class="mail" href="mailto:teta.rita@gmail.com">teta.rita@gmail.com</a></p>
     <ul class="faq">
       <li><button class="t18" type="button" aria-expanded="false" aria-controls="answer-1"><span>Чем tet-&#8288;a отличается от диктофона и AI-&#8288;помощников?</span></button><p class="answer" id="answer-1">Диктофон просто пишет, помощник сразу даёт советы. tet-&#8288;a слушает и откликается теплом, светом и урчанием. А важное сохраняет так, чтобы потом нашлось.</p></li>
       <li><button class="t18" type="button" aria-expanded="false" aria-controls="answer-2"><span>Он всё время меня слушает?</span></button><p class="answer" id="answer-2">Он помнит только последнюю минуту и постоянно стирает её новой. В архив запись попадёт, если ты сама об этом попросишь.</p></li>
@@ -222,7 +222,7 @@
   <a class="t16" style="--x:1206">Pinterest</a>
 </div>
 <script src="js/stage.js?v=5"></script>
-<script src="js/video.js?v=4"></script>
+<script src="js/video.js?v=5"></script>
 <script src="js/ui.js?v=3"></script>
 <script src="js/order.js?v=3"></script>
 <script src="js/nav.js?v=4"></script>
