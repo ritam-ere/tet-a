@@ -1,0 +1,6 @@
+/* Исследования: три карточки между вертикальными линиями */
+.vline{position:absolute;left:calc((var(--l) - .5) * var(--u));top:calc(303 * var(--u));width:max(1px,var(--u));height:calc(324.5 * var(--u));background:var(--line)}
+.big.sup{--base:53.76;font-size:calc(64 * var(--u));line-height:calc(64 * var(--u));-webkit-text-stroke:calc(1.25 * var(--u)) currentColor}
+.iz{position:absolute;left:calc(560 * var(--u));top:calc(364 * var(--u));width:calc(91 * var(--u));height:calc(64 * var(--u))}
+.study-n{color:var(--num)}
+.study-logo{position:absolute;left:calc(var(--l) * var(--u));top:calc(var(--t) * var(--u));width:calc(var(--w) * var(--u));height:calc(var(--h) * var(--u))}

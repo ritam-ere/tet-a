@@ -1,0 +1,12 @@
+/* Приложение: бесконечная лента карточек. Макет — фреймы/mobile-features.png */
+.app-row{position:absolute;left:0;right:0;top:calc(247.5 * var(--u));height:calc(384 * var(--u));overflow:hidden;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.app-row.drag{cursor:grabbing}
+.app-row:focus-visible{outline-offset:-2px}
+.app-track{display:flex;width:max-content;will-change:transform}
+.app-set{display:flex;list-style:none}
+.app-card{position:relative;flex:none;width:calc(324 * var(--u));height:calc(383 * var(--u));margin-right:calc(23 * var(--u));border:solid var(--line);border-width:0 max(1px,var(--u))}
+.app-card img{position:absolute;left:calc(-.5 * var(--u));top:0;width:calc(323 * var(--u));height:calc(230 * var(--u));background:var(--plate)}
+.app-title{position:absolute;left:calc(15.6 * var(--u));top:calc(258.75 * var(--u));font-size:calc(36 * var(--u));line-height:calc(38 * var(--u));white-space:nowrap}
+.app-card p{position:absolute;left:calc(15.4 * var(--u));top:calc(305.5 * var(--u));white-space:nowrap}
+/* узкий заголовок: в макете он сжат по ширине */
+.app-h .at{transform:scaleX(.92);transform-origin:0 0}

@@ -1,0 +1,7 @@
+/* Подвал. Макет — фреймы/12.png; текст и кнопка опущены на белый стол, чтобы не ложились на девайсы.
+   Место кнопки (ПРЕДЗАКАЗ) — .preorder в ui.css, фото собирает runway-refs/footer/src/finish.py */
+.footer-photo{object-fit:cover;background:var(--footer)}
+/* тёмные углы фото: над ними нижняя панель белеет (js/ui.js) */
+.footer-dark{position:absolute;top:calc(182 * var(--u));height:calc(76 * var(--u));pointer-events:none}
+.footer-dark.l{left:calc(16 * var(--u));width:calc(190 * var(--u))}
+.footer-dark.r{right:calc(16 * var(--u));width:calc(235 * var(--u))}

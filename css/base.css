@@ -1,0 +1,47 @@
+/* tet-a: шрифты, цвета, сетка, стили текста. Числа — из figma/spec.md */
+@font-face{font-family:"Kommuna";src:url(../fonts/KommunaNormal.woff) format("woff");font-display:block}
+@font-face{font-family:"Instrument Serif";src:url(../fonts/InstrumentSerif-Regular.ttf);font-display:block}
+@font-face{font-family:"Instrument Serif";src:url(../fonts/InstrumentSerif-Italic.ttf);font-style:italic;font-display:block}
+@font-face{font-family:"TT Commons Pro";src:url(../fonts/TTCommonsPro-Variable.ttf);font-weight:100 950;font-stretch:75% 125%;font-display:block}
+
+:root{
+  /* 1u = 1px макета при ширине окна 1280; на других ширинах всё растёт вместе */
+  --u:calc(100vw / 1280);
+  --bg:#fff; --black:#000; --ink:#1e1e1e; --line:#e4e1d8;
+  --plate:#f7f7f7; --plate-warm:#faf9f7; --note:#fcfcfc; --footer:#f0f0f0;
+  --num:#ccc; --label:#bbb; --mute:#d2d2d2; --meta:#aeaba6; --link:#0074f9; --pink:#e059ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-synthesis:none}
+
+/* экран = фрейм 1280×832 */
+.screen{position:relative;width:100%;height:calc(832 * var(--u));overflow:hidden}
+
+.wrap{display:none}
+/* прямоугольник по координатам макета */
+.stub{position:absolute;left:calc(var(--l) * var(--u));top:calc(var(--t) * var(--u));width:calc(var(--w) * var(--u));height:calc(var(--h) * var(--u));background:var(--black)}
+
+/* .at ставит текст по x и базовой линии y, как в spec.md */
+.at{position:absolute;left:calc(var(--x) * var(--u));top:calc((var(--y) - var(--base)) * var(--u));white-space:nowrap}
+.mid{position:absolute;left:calc(var(--dx,0) * var(--u));width:100%;text-align:center;top:calc((var(--y) - var(--base)) * var(--u));white-space:nowrap}
+
+.h1{--base:43.75;--drop:.216em;font:400 calc(52 * var(--u))/calc(55 * var(--u)) "Kommuna";letter-spacing:-.06em;color:var(--black)}
+.h1.mid{--dx:-1.06}
+.cta{--base:43.75;font:400 calc(52 * var(--u))/calc(55 * var(--u)) "Kommuna";letter-spacing:-.04em;color:var(--black)}
+.slogan{--base:22.75;--drop:.1875em;font:400 calc(28 * var(--u))/calc(28 * var(--u)) "Kommuna";color:var(--black)}
+.big{--base:100.8;font:400 calc(120 * var(--u))/calc(120 * var(--u)) "Instrument Serif"}
+.t16{--base:16;font:600 calc(16 * var(--u))/calc(20 * var(--u)) "TT Commons Pro";font-stretch:90%}
+.t18{--base:18.25;font:600 calc(18 * var(--u))/calc(23 * var(--u)) "TT Commons Pro";font-stretch:90%;letter-spacing:.01em}
+.t18.mid{--dx:.6}
+.wide{letter-spacing:.01em}
+
+/* «й» и «ё»: в Kommuna Trial их нет, знак ставится над «и» и «е» */
+.br,.uml{position:relative;display:inline-block;letter-spacing:inherit}
+.br::after,.uml::after{content:"";position:absolute;left:0;width:.6em;bottom:calc(var(--drop) + .565em);height:.2em;background:currentColor;
+  -webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
+.br{--m:url(../img/breve.svg)}
+.uml{--m:url(../img/dots.svg)}
+
+/* картинка по координатам макета: заголовки-SVG, логотипы, иконки */
+.pic{position:absolute;display:block;left:calc(var(--l) * var(--u));top:calc(var(--t) * var(--u));width:calc(var(--w) * var(--u));height:calc(var(--h) * var(--u))}

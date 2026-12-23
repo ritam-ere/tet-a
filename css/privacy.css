@@ -1,0 +1,5 @@
+/* Приватность: второй абзац и замочек темнеют по скроллу, --p от 0 до 1 ставит js/privacy.js */
+/* экран короче фрейма: от замочка до «Часто задаваемые вопросы» 176 px (в макете 344, Рита: слишком пусто) */
+#privacy{--p:0;height:calc(664 * var(--u))}
+.privacy-more{color:color-mix(in srgb,var(--ink) calc(var(--p) * 100%),var(--mute))}
+.privacy-lock path{fill:color-mix(in srgb,var(--ink) calc(var(--p) * 100%),var(--line))}

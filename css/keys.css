@@ -1,0 +1,15 @@
+/* Корпуса: слева связка свотчей, справа девайс */
+.keys{position:absolute;left:calc(91 * var(--u));top:calc(249 * var(--u));width:calc(275 * var(--u));height:calc(514 * var(--u));background:var(--plate);border:solid var(--line);border-width:0 max(1px,var(--u));border-radius:calc(4 * var(--u));overflow:hidden}
+.keys canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.keys-name{position:absolute;left:calc(16 * var(--u));bottom:calc(12 * var(--u));pointer-events:none}
+.keys-list{position:absolute;inset:0;display:grid;align-content:center;gap:calc(8 * var(--u));padding:calc(16 * var(--u));font:600 calc(16 * var(--u))/calc(20 * var(--u)) "TT Commons Pro";font-stretch:90%}
+.ready .keys-list{pointer-events:none;opacity:0}
+.body-stub{position:absolute;left:calc(390 * var(--u));top:calc(249 * var(--u));width:calc(796 * var(--u));height:calc(514 * var(--u));overflow:hidden;background:var(--plate)}
+/* новый корпус проявляется волной поверх прежнего; прежний остаётся целым, поэтому ничего не мигает и не скачет */
+@property --wave{syntax:"<percentage>";inherits:false;initial-value:130%}
+.body-stub img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
+.body-stub img.was{visibility:visible;z-index:1}
+.body-stub img.now{visibility:visible;z-index:2}
+.body-stub img.now.wave{-webkit-mask-image:linear-gradient(105deg,#000 calc(var(--wave) - 30%),transparent var(--wave));mask-image:linear-gradient(105deg,#000 calc(var(--wave) - 30%),transparent var(--wave));animation:body-wave .9s cubic-bezier(.45,.05,.3,1) both}
+@keyframes body-wave{from{--wave:0%}to{--wave:130%}}
+@media (prefers-reduced-motion:reduce){.body-stub img.now.wave{animation:none;-webkit-mask-image:none;mask-image:none}}

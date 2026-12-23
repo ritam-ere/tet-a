@@ -1,0 +1,147 @@
+/* Телефон и вертикальный планшет. Подключается только для узкого экрана: условие — в media у <link data-phone> в index.html,
+   его же читает js/stage.js (window.phone). Десктоп этот файл не видит.
+   Здесь 1u = 1px при ширине 390, поэтому размеры текста и карточек остаются как в макете, а места у них свои. */
+:root{--u:min(100vw / 390,1.4px);--side:max(calc(16 * var(--u)),calc((100vw - 560 * var(--u)) / 2))}
+.screen{height:auto;overflow:clip;padding:calc(104 * var(--u)) var(--side) 0}
+.screen h2 .pic{position:static;height:auto;margin:0 auto}
+.screen .at,.screen .mid{position:static;white-space:normal}
+/* переносы строк в макете ставились руками под широкую колонку: здесь текст переносится сам */
+.at br,.t16 br,.mid br,.hy{display:none}
+.wrap{display:block;flex-basis:100%;height:0}
+
+/* ——— шапка и меню ——— */
+.brand{top:calc(8 * var(--u));left:calc(50% - 28.5 * var(--u))}
+.brand>a::after{content:"";position:absolute;inset:0 0 0 calc(-14 * var(--u))}
+.menu::after{inset:calc(-4 * var(--u)) calc(-24 * var(--u)) calc(-4 * var(--u)) 0}
+.nav{--rh:48;position:fixed;left:max(calc(16 * var(--u)),calc(50vw - 210 * var(--u)));right:max(calc(16 * var(--u)),calc(50vw - 210 * var(--u)));top:calc(68 * var(--u));width:auto;height:auto;padding:calc(10 * var(--u)) 0}
+.nav ul{margin:0}
+.nav a{height:calc(48 * var(--u));line-height:calc(48 * var(--u));font-size:calc(18 * var(--u))}
+.nav::before{top:calc(30.25 * var(--u))}
+.nav-spark::before{top:calc(-10 * var(--u))}
+
+/* ——— первый экран ——— */
+.hero{height:100vh;height:100svh;min-height:calc(540 * var(--u))}
+.hero-photo{object-position:50% 42%}
+/* тёмный верх под логотипом: на невысоком экране фото обрезается, и своей темноты не хватает */
+.hero::after{content:"";position:absolute;left:0;right:0;top:0;height:calc(120 * var(--u));background:linear-gradient(rgb(58 72 80/.62),rgb(58 72 80/0));pointer-events:none}
+.hero-title{position:absolute;z-index:1;left:0;right:0;top:calc(84 * var(--u))}
+.hero-title .pic{position:static;width:calc(358 * var(--u));height:auto;margin:0 auto}
+.hero-dock{height:auto;padding:0 var(--side) calc(10 * var(--u))}
+.hero-name{display:flex;justify-content:space-between;align-items:baseline}
+.hero-name .big{position:static;font-size:calc(108 * var(--u));line-height:calc(96 * var(--u))}
+.hero-dot{position:static;width:calc(9 * var(--u));height:calc(9 * var(--u));align-self:center;margin-top:calc(14 * var(--u))}
+
+/* ——— (ПРЕДЗАКАЗ): на первом экране и в подвале крупно, между ними — маленькая карточка, чтобы не ложиться на текст ——— */
+.preorder{bottom:calc(6 * var(--u));height:calc(56 * var(--u));margin:calc(-102 * var(--u)) 0 calc(46 * var(--u))}
+.preorder .cta{left:50%;top:0;translate:-50% 0;transition:color .2s ease,scale .45s cubic-bezier(.22,.8,.16,1)}
+.preorder .cta::after{content:"";position:absolute;inset:calc(-8 * var(--u)) calc(-12 * var(--u))}
+.preorder.preorder.preorder:not(.open) .cta{color:var(--black)!important}
+.preorder.preorder.preorder:not(.open) .cta::before{transform:scaleX(0)!important}
+.preorder-cta::before{content:"";position:absolute;left:50%;bottom:calc(7 * var(--u));width:calc(196 * var(--u));height:calc(44 * var(--u));translate:-50% 0;border:max(1px,var(--u)) solid var(--line);border-radius:calc(4 * var(--u));background:var(--note);opacity:0;scale:1.25;transition:opacity .3s ease,scale .45s cubic-bezier(.22,.8,.16,1)}
+.cta-small .preorder-cta::before{opacity:1;scale:1}
+.cta-small .preorder .cta{scale:.5}
+.cta-small .preorder .cta::after{inset:calc(-18 * var(--u)) calc(-35 * var(--u))}
+.preorder-cta>.white,.bar>.white{display:none}
+.preorder.open{z-index:102}
+.order{left:max(calc(16 * var(--u)),calc(50vw - 179 * var(--u)));width:min(calc(358 * var(--u)),calc(100vw - 32 * var(--u)));bottom:calc(100% + 4 * var(--u))}
+.order-mail input{height:calc(44 * var(--u));font-size:max(16px,calc(18 * var(--u)))}
+.order-test{padding-top:calc(4 * var(--u));padding-bottom:calc(4 * var(--u))}
+.order-test input{top:calc(8 * var(--u))}
+.order-send{margin-top:calc(10 * var(--u));padding:calc(6 * var(--u)) 0}
+
+/* ——— исследования: карточки друг под другом ——— */
+#research h2 .pic{width:calc(338 * var(--u))}
+#research h2{margin-bottom:calc(44 * var(--u))}
+.vline{display:none}
+.study{position:relative;margin-bottom:calc(32 * var(--u));padding:calc(4 * var(--u)) calc(15 * var(--u)) calc(2 * var(--u));border:solid var(--line);border-width:0 max(1px,var(--u))}
+.study p:first-child{display:flex;align-items:flex-start;height:calc(116 * var(--u));margin-left:calc(-2 * var(--u))}
+.study .big.sup{margin-top:calc(7.3 * var(--u))}
+.iz{position:static;margin:calc(38.8 * var(--u)) calc(22 * var(--u)) 0}
+.study-n{display:block;margin-top:calc(18 * var(--u))}
+.study-logo{left:auto;right:calc(12 * var(--u));top:calc(8 * var(--u))}
+
+/* ——— усы: свои для вертикального экрана (js/whiskers.js), карточка одна и меняется сама ——— */
+#contexts{height:calc(700 * var(--u));padding:0;margin-top:calc(40 * var(--u))}
+#contexts h2{position:absolute;left:0;right:0;top:calc(314 * var(--u))}
+#contexts h2 .pic{width:calc(293 * var(--u))}
+.note{width:calc(286 * var(--u))}
+
+/* ——— ролик: вертикальный кадр, девайс держит в кадре js/video.js ——— */
+.film{height:auto;padding-top:calc(24 * var(--u))}
+.film-box{position:relative;left:0;top:0;width:100%;height:min(calc(488 * var(--u)),72vh);transform-origin:50% 0}
+.film-text{position:static;height:auto;padding:calc(28 * var(--u)) var(--side) 0;scroll-margin-top:calc(56 * var(--u))}
+.film-text .at{position:relative;left:0;top:0;white-space:normal;margin-bottom:calc(20 * var(--u))}
+.film-icon{position:static;display:inline-block;vertical-align:top;margin-right:calc(6 * var(--u))}
+
+/* ——— корпуса: девайс сверху, связка под ним, оба видны сразу ——— */
+#colors{display:flex;flex-direction:column;padding-top:calc(44 * var(--u))}
+.body-stub{order:1;position:relative;left:0;top:0;width:100%;height:calc(262 * var(--u));margin-top:calc(28 * var(--u))}
+.keys{order:2;position:relative;left:0;top:0;width:100%;height:calc(340 * var(--u));margin-top:calc(12 * var(--u))}
+
+/* ——— приложение ——— */
+#app{padding-left:0;padding-right:0}
+.app-h{display:flex;flex-wrap:wrap;justify-content:center;gap:0 .32em;font-size:calc(38 * var(--u));line-height:calc(42 * var(--u))}
+.app-h .at{transform:none}
+.app-row{position:relative;top:0;margin-top:calc(36 * var(--u))}
+.app-card p{right:calc(14 * var(--u));white-space:normal}
+
+/* ——— архив: камера едет за растущими пучками ——— */
+.archive{height:calc(100vh + 1500 * var(--u));height:calc(100svh + 1500 * var(--u));margin-top:calc(40 * var(--u))}
+.archive-stage{height:100vh;height:100svh}
+.archive-stage h2{position:absolute;left:var(--side);right:var(--side);top:calc(92 * var(--u));white-space:normal}
+.archive-node text{font-size:23px}
+.archive-lines path{stroke-width:2.6}
+.archive-words{-webkit-mask-image:linear-gradient(90deg,rgb(0 0 0/.4),#000 14%,#000 86%,rgb(0 0 0/.4));mask-image:linear-gradient(90deg,rgb(0 0 0/.4),#000 14%,#000 86%,rgb(0 0 0/.4))}
+
+/* ——— приватность ——— */
+#privacy{height:auto;padding-top:calc(72 * var(--u))}
+#privacy h2 .pic{width:calc(300 * var(--u));margin:0 0 calc(32 * var(--u))}
+#privacy .t18{margin-bottom:calc(23 * var(--u))}
+.privacy-lock{position:static}
+
+/* ——— вопросы: ответ раскрывается под вопросом ——— */
+#faq{height:auto;padding-top:calc(120 * var(--u))}
+#faq .h1{font-size:calc(38 * var(--u));line-height:calc(42 * var(--u));margin-bottom:calc(16 * var(--u));text-wrap:balance}
+#faq .mail{white-space:nowrap}
+.faq{position:static;width:100%;margin-top:calc(36 * var(--u))}
+.faq li{display:grid;grid-template-rows:auto 0fr;height:auto;transition:grid-template-rows .4s cubic-bezier(.22,.8,.16,1)}
+.faq li.open{grid-template-rows:auto 1fr}
+.faq button{position:relative;inset:auto;padding:calc(20 * var(--u)) calc(44 * var(--u)) calc(20 * var(--u)) 0}
+.faq button span{position:static;white-space:normal}
+.faq button::before,.faq button::after{left:auto;right:calc(4 * var(--u));top:calc(31 * var(--u));background:var(--num)}
+.faq .answer{position:static;width:auto;min-height:0;overflow:hidden;padding:0 calc(28 * var(--u)) 0 0;border:0;background:none;font-size:calc(17 * var(--u));line-height:calc(22 * var(--u));transform:none;visibility:hidden;transition:opacity .25s ease,padding .4s cubic-bezier(.22,.8,.16,1),visibility 0s .4s}
+.faq .open .answer{padding-bottom:calc(22 * var(--u));visibility:visible;transition-delay:.08s,0s,0s}
+
+/* ——— подвал: камера медленно едет вдоль четырёх корпусов ——— */
+#footer{height:calc(650 * var(--u));padding:0;overflow:clip;margin-top:calc(24 * var(--u))}
+.footer-photo{--w:967;--h:440;top:calc(88 * var(--u));left:0;max-width:none;width:calc(967 * var(--u));height:calc(440 * var(--u));background:none;
+  -webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent);animation:along 26s ease-in-out infinite alternate}
+@keyframes along{0%,6%{transform:translateX(calc(-70 * var(--u)))}94%,100%{transform:translateX(calc(100vw - 940 * var(--u)))}}
+.footer-dark{display:none}
+#footer h2{position:absolute;left:0;right:0;top:calc(446 * var(--u))}
+#footer h2 .pic{width:calc(250 * var(--u))}
+/* строки «AI-компаньон…» на телефоне нет, решение Риты */
+#footer p{display:none}
+.bar{position:static;display:flex;gap:calc(16 * var(--u));height:auto;padding:0 calc(16 * var(--u)) calc(20 * var(--u))}
+.bar .t16{position:relative;left:0;top:0;padding:calc(6 * var(--u)) 0;background:none}
+.bar .t16:first-child{margin-right:auto}
+
+/* ——— телефон лёжа: высоты мало, всё мельче и ближе к верху. Тот же порог — window.low в js/stage.js ——— */
+@media (orientation:landscape) and (max-height:500px){
+  :root{--u:1px}
+  .nav{--rh:40;top:64px;padding:6px 0}
+  .nav a{height:40px;line-height:40px}
+  .nav::before{top:22.25px}
+  .hero{min-height:340px}
+  .hero-photo{object-position:50% 45%}
+  .hero-title{top:66px}
+  .hero-title .pic{width:300px}
+  .hero-name .big{font-size:84px;line-height:76px}
+  .archive-stage h2{top:76px}
+}
+@media (orientation:landscape) and (max-height:355px){.order{max-height:calc(100vh - 70px);max-height:calc(100svh - 70px);overflow-y:auto}}
+
+/* блоки мягко поднимаются, когда до них долистали (js/phone.js) */
+.reveals :is(.study,#research h2,.film-text>p,.body-stub,.keys,.app-h,.app-row,#privacy h2,#faq .h1){transition:opacity .7s ease,translate .9s cubic-bezier(.22,.8,.16,1)}
+.reveals .unseen{opacity:0!important;translate:0 calc(28 * var(--u))}
+@media (prefers-reduced-motion:reduce){.footer-photo{animation:none;transform:translateX(calc(50vw - 520 * var(--u)))}.reveals .unseen{opacity:1!important;translate:none}.faq li,.preorder .cta,.preorder-cta::before{transition:none}}

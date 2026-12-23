@@ -1,0 +1,13 @@
+/* Архив: экран держится, пока растут пучки */
+.archive{position:relative;height:calc(832 * var(--u) + 1700 * var(--u))}
+.archive-stage{position:sticky;top:0;height:min(100vh,calc(832 * var(--u)));overflow:hidden}
+.archive-stage h2{z-index:3}
+.archive-lines{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+/* слова бледнеют у краёв экрана */
+.archive-words{position:absolute;inset:0;-webkit-mask:linear-gradient(90deg,rgb(0 0 0/.5),#000 9%,#000 93.4%,rgb(0 0 0/.45));mask:linear-gradient(90deg,rgb(0 0 0/.5),#000 9%,#000 93.4%,rgb(0 0 0/.45))}
+.archive-scene{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.archive-word{position:absolute;white-space:nowrap;font:400 calc(130 * var(--u))/1 "Kommuna";color:var(--ink);transform-origin:0 0;opacity:0;transition:opacity .5s ease}
+.archive-word.on{opacity:1}
+.archive-node{opacity:0;transition:opacity .25s ease}
+.archive-node.on{opacity:1}
+.archive-node text{font:600 18px "TT Commons Pro";font-stretch:90%}

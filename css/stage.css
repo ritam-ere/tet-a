@@ -1,0 +1,47 @@
+/* Сцены: экраны лежат друг на друге, окно стоит, контент сменяется на месте. Логика — js/stage.js.
+   Без html.staged (узкое окно, «уменьшить движение») это обычные блоки друг под другом. */
+.staged .stage{position:relative}
+.staged .stage-pin{position:sticky;top:var(--pin,0px);height:max(100vh,calc(832 * var(--u)));overflow:clip}
+.staged .layer{position:absolute;left:0;right:0;top:0}
+.staged #app{top:calc(var(--pin,0px) * -1)}
+.staged .layer:not(.on),.staged .layer:not(.on) *{pointer-events:none!important}
+.staged .layer.on{z-index:1}
+
+/* части экрана: before — ещё не показаны, after — уже ушли. translate, а не transform: он у некоторых занят */
+.staged.moving-ready .stage :is(.hero-photo,.hero-title,.hero-dock,h2,.study,.vline,.wide.at,.keys,.body-stub,.app-row){
+  transition:opacity .55s ease,translate 1s cubic-bezier(.22,.8,.16,1),scale .9s cubic-bezier(.22,.8,.16,1),background-color .4s ease;
+  transition-delay:calc(var(--d,0) * 1ms)}
+
+/* только прозрачность: место ей ставит js/stage.js на каждом кадре скролла */
+.staged.moving-ready .film-text{transition:opacity .45s ease}
+
+/* 1 → 2 и ключи → приложение: старое уезжает вверх, новое догоняет снизу */
+.staged .layer.after :is(.hero-title,.hero-dock,.wide.at,.keys,.body-stub){opacity:0;translate:0 calc(-150 * var(--u))}
+.staged .layer.after .hero-photo{opacity:0}
+.staged .film-text.gone{opacity:0}
+.staged .layer.before :is(.study,.app-row),.staged .layer.before h2{opacity:0;translate:0 calc(170 * var(--u))}
+.staged .layer.before .vline{scale:1 0;transform-origin:50% 100%}
+.staged .layer.on{--in:180}
+.staged .layer.on h2{--d:var(--in)}
+.staged .layer.on .vline{--d:260}
+.staged .layer.on .study:nth-of-type(1){--d:260}
+.staged .layer.on .study:nth-of-type(2){--d:340}
+.staged .layer.on .study:nth-of-type(3){--d:420}
+.staged .layer.on .app-row{--d:300}
+.staged .layer.after .keys{--d:40}
+.staged .layer.after .body-stub{--d:90}
+
+/* 2 → 3: ничего не едет. Цифры тают, заголовок спускается и становится новым, линии розовеют и расходятся к краям, откуда растут усы */
+.staged.moving-ready #research.after .study{opacity:0;transition-duration:.32s}
+.staged #research.after .study:nth-of-type(2){--d:40}
+.staged #research.after .study:nth-of-type(3){--d:80}
+.staged.moving-ready #research.after h2{transition-duration:.3s,1s;opacity:0;translate:0 calc(228 * var(--u))}
+.staged.moving-ready #contexts.before h2{transition-duration:.3s,1s}
+.staged #contexts.before h2{opacity:0;translate:0 calc(-228 * var(--u))}
+.staged.moving-ready #contexts.on h2{transition-delay:.36s,0s}
+.staged #research.after .vline{opacity:0;background-color:#eb93ff}
+.staged.moving-ready #research.after .vline{transition:translate .8s cubic-bezier(.5,0,.2,1),background-color .3s ease,opacity .3s ease .5s}
+.staged #research.after .vline:nth-of-type(1){translate:calc(-142 * var(--u)) 0}
+.staged #research.after .vline:nth-of-type(2){translate:calc(-465 * var(--u)) 0}
+.staged #research.after .vline:nth-of-type(3){translate:calc(465 * var(--u)) 0}
+.staged #research.after .vline:nth-of-type(4){translate:calc(142 * var(--u)) 0}

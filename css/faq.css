@@ -1,0 +1,19 @@
+/* FAQ: ответ в карточке рядом с вопросом */
+/* экран короче фрейма: от последнего вопроса до фото 176 px (в макете 347). Нижний вопрос и его ответ лежат поверх пустого верха подвала */
+#faq{height:calc(661 * var(--u));overflow:visible;z-index:1}
+.mail{color:var(--pink);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 0px)/100% max(1px,var(--u)) no-repeat}
+.faq{list-style:none;position:absolute;left:calc(216 * var(--u));top:calc(311.5 * var(--u));width:calc(848 * var(--u))}
+.faq li{position:relative;height:calc(77 * var(--u));border-top:max(1px,var(--u)) solid var(--line)}
+.faq button{position:absolute;inset:0;width:100%;text-align:left}
+.faq button.t18{font:600 calc(18 * var(--u))/calc(23 * var(--u)) "TT Commons Pro";font-stretch:90%;letter-spacing:.01em}
+.faq button span{position:absolute;left:calc(24 * var(--u));top:calc(26.25 * var(--u));white-space:nowrap}
+/* плюс */
+.faq button::before,.faq button::after{content:"";position:absolute;left:calc(824 * var(--u));top:calc(38.5 * var(--u));width:calc(12 * var(--u));height:max(1px,var(--u));background:var(--line);transition:transform .35s cubic-bezier(.3,0,.1,1),background-color .25s}
+.faq button::after{transform:rotate(90deg)}
+.faq .open button::before{transform:rotate(45deg);background:var(--pink)}
+.faq .open button::after{transform:rotate(135deg);background:var(--pink)}
+.answer{position:absolute;z-index:2;left:var(--at);top:calc(13.5 * var(--u));width:calc(310 * var(--u));padding:calc(13.5 * var(--u)) calc(14.5 * var(--u));
+  border:solid var(--line);border-width:0 max(1px,var(--u));background:var(--note);font:500 calc(16 * var(--u))/calc(20 * var(--u)) "TT Commons Pro";font-stretch:90%;letter-spacing:.005em;
+  opacity:0;visibility:hidden;transform:translateX(calc(-8 * var(--u)));transition:opacity .2s ease,transform .35s cubic-bezier(.16,.8,.2,1),visibility 0s .2s}
+.open .answer{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.faq .open{z-index:2}

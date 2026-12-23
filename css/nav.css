@@ -1,0 +1,22 @@
+/* Меню: плашка под логотипом, место и размер из макета (фрейм 2: x498,5 y76, 283×220). Поведение — js/nav.js */
+/* мышь ловится вокруг иконки и до самого логотипа */
+.menu::after{content:"";position:absolute;inset:calc(-14 * var(--u)) calc(-22 * var(--u)) calc(-8 * var(--u)) 0}
+.nav{--row:0;position:absolute;left:calc(-114.5 * var(--u));top:calc(60 * var(--u));width:calc(283 * var(--u));height:calc(220 * var(--u));padding:calc(14 * var(--u)) 0;
+  border:max(1px,var(--u)) solid var(--line);border-radius:calc(4 * var(--u));background:var(--note);isolation:isolate;
+  opacity:0;visibility:hidden;transform:translateY(calc(-12 * var(--u)));pointer-events:none;transition:opacity .2s ease,transform .4s cubic-bezier(.16,.8,.2,1),visibility 0s .2s}
+.brand.open .nav{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition-delay:0s}
+.nav ul{list-style:none;margin-top:max(-1px,calc(-1 * var(--u)))}
+.nav a{display:block;height:calc(32 * var(--u));text-align:center;line-height:calc(32 * var(--u));color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav a:focus-visible{outline-offset:-3px}
+/* розовый квадратик на левой линии, как у карточек с усами: стоит у текущего раздела, при наведении переезжает */
+.nav-spark{position:absolute;z-index:-1;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.nav-spark::before,.nav::before{content:"";position:absolute;transform:translateY(calc(var(--row) * var(--rh,32) * var(--u)));opacity:0;transition:transform .45s cubic-bezier(.16,.8,.2,1),opacity .25s ease}
+.nav-spark::before{left:0;top:calc(-14 * var(--u));width:calc(80 * var(--u));height:calc(88 * var(--u));background:radial-gradient(ellipse calc(62 * var(--u)) calc(30 * var(--u)) at 0 50%,#eb93ff 4%,rgb(235 147 255/0))}
+.nav::before{left:calc(-4.25 * var(--u));top:calc(26.25 * var(--u));width:calc(7.5 * var(--u));height:calc(7.5 * var(--u));background:#eb93ff}
+.nav.lit::before{opacity:1}
+.nav.lit .nav-spark::before{opacity:.8}
+/* переход к разделу: страница гаснет, переставляется и проявляется; шапка и кнопка на месте */
+main>:not(.preorder){transition:opacity .28s ease}
+.leaping main>:not(.preorder){opacity:0;transition-duration:.16s}
+main section[tabindex="-1"]{outline:0}
+@media (prefers-reduced-motion:reduce){.nav,.nav::before,.nav-spark::before,main>:not(.preorder){transition:none!important}.nav{transform:none}}

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ru" data-hero="name">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>tet-a</title>
+<link rel="stylesheet" href="css/base.css?v=3">
+<link rel="stylesheet" href="css/ui.css?v=10">
+<link rel="stylesheet" href="css/hero.css?v=4">
+<link rel="stylesheet" href="css/research.css?v=2">
+<link rel="stylesheet" href="css/whiskers.css?v=2">
+<link rel="stylesheet" href="css/video.css?v=3">
+<link rel="stylesheet" href="css/keys.css?v=3">
+<link rel="stylesheet" href="css/app.css?v=2">
+<link rel="stylesheet" href="css/archive.css?v=2">
+<link rel="stylesheet" href="css/privacy.css?v=3">
+<link rel="stylesheet" href="css/faq.css?v=3">
+<link rel="stylesheet" href="css/footer.css?v=1">
+<link rel="stylesheet" href="css/order.css?v=7">
+<link rel="stylesheet" href="css/nav.css?v=5">
+<link rel="stylesheet" href="css/stage.css?v=3">
+<!-- всё для телефона и вертикального планшета; условие отсюда же берут скрипты -->
+<link rel="stylesheet" href="css/phone.css?v=7" media="(max-width:960px),(max-width:1100px) and (orientation:portrait)" data-phone>
+</head>
+<body>
+<header class="brand">
+  <a href="#hero" aria-label="tet-a, наверх"><svg viewBox="0 0 30 54" aria-hidden="true"><path d="M16 47C8.26801 47 2 43.1267 2 27.5C2 11.8733 8.26801 8 16 8C23.732 8 30 10.4041 30 27.5C30 44.5959 23.732 47 16 47Z" fill="black"/><g class="logo-in"><path d="M9.89971 33.6123L17.2929 13.6747C17.7426 12.4785 19.0169 11.5246 20.6114 11.919L21.0463 12.0266C22.6408 12.421 23.3234 13.859 23.1636 15.127L20.409 36.2119C20.8633 36.8627 21.0737 37.7223 20.8765 38.5196L20.4731 40.1503C20.1145 41.5999 18.5324 42.5545 17.0828 42.1959L14.4012 41.5326C14.0388 41.4429 13.7305 41.2898 13.4403 41.0641C13.0782 41.1284 12.7342 41.1202 12.3718 41.0306L10.0525 40.4568C8.60292 40.0983 7.64831 38.5161 8.00689 37.0666L8.41029 35.4358C8.60751 34.6386 9.19439 33.9762 9.89971 33.6123Z"/><circle cx="8.19453" cy="22.3449" r="2.29023"/></g></svg></a>
+  <button class="menu" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav" data-invert><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5.06H16.5M4 10.06H16.5M4 15.06H16.5"/></svg></button>
+  <nav class="nav" id="nav" aria-label="Разделы">
+    <i class="nav-spark"></i>
+    <ul>
+      <li><a class="t16" href="#research">Зачем вслух</a></li>
+      <li><a class="t16" href="#device" data-from="video">Что умеет</a></li>
+      <li><a class="t16" href="#colors">Корпуса</a></li>
+      <li><a class="t16" href="#app">Приложение</a></li>
+      <li><a class="t16" href="#privacy">Приватность</a></li>
+      <li><a class="t16" href="#faq">Вопросы</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <!-- data-frame: номер PNG в figma/фреймы, на который накладывается экран -->
+  <!-- сцена: эти три экрана сменяются на месте (js/stage.js) -->
+  <div class="stage"><div class="stage-pin">
+  <section class="hero layer" id="hero" data-frame="../выгрузка апдейты/первый экран">
+    <picture><source media="(max-width:1100px) and (max-aspect-ratio:7/10)" srcset="img/hero-phone.jpg?v=1"><img class="hero-photo" src="img/hero.jpg?v=2" alt="tet-a на глянцевом столе: хромовая крышка, матовое стекло светится изнутри"></picture>
+    <!-- тёмный верх фото: над ним меню белеет (js/ui.js) -->
+    <i class="hero-sky" data-dark></i>
+    <h1 class="hero-title"><img class="pic" src="img/h-hero.svg?v=5" alt="Размышляй вслух и сохраняй невосполнимую часть своей жизни вместе с tet-a" style="--l:405.5;--t:93.3;--w:469;--h:89"></h1>
+    <div class="hero-dock">
+      <div class="hero-name" role="img" aria-label="tet-a">
+        <span class="big at" style="--x:16.03;--y:777.75">T</span>
+        <span class="big at" style="--x:315;--y:777.75">E</span>
+        <span class="big at" style="--x:612;--y:777.75">T</span>
+        <i class="hero-dot"></i>
+        <em class="big at" style="--x:1209;--y:777.75">A</em>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЧИСЛА И ПОДПИСИ МОКОВЫЕ (из макета): в статьях этих издательств такого нет. Настоящие данные — в figma/texts.md, заменить до публикации -->
+  <section class="screen layer" id="research" data-frame="cards">
+    <h2><img class="pic" src="img/h-research.svg?v=2" alt="Вслух мы думаем иначе, чем про себя" style="--l:409;--t:142;--w:463;--h:93"></h2>
+    <article class="study" style="--l:142;--w:323">
+      <p role="img" aria-label="96%"><span class="big at" style="--x:158;--y:426">96</span><span class="big sup at" style="--x:254.5;--y:386.3">%</span></p>
+      <p class="t16 at" style="--x:158;--y:557">на столько улучшались когнитивные навыки <br>у людей, привычкой которых было ведение <br>дневника в любой форме.</p>
+      <span class="t16 at study-n" style="--x:150;--y:628" aria-hidden="true">01</span>
+      <img class="study-logo" src="img/logo-tf.png?v=2" alt="Taylor &amp; Francis" style="--l:374;--t:303.5;--w:84;--h:25">
+    </article>
+    <article class="study" style="--l:465;--w:350">
+      <p role="img" aria-label="2 из 3"><span class="big at" style="--x:481;--y:426">2</span><img class="iz" src="img/iz.svg?v=2" alt=""><span class="big at" style="--x:675;--y:426">3</span></p>
+      <p class="t16 at" style="--x:481;--y:557">человек решили этическое противоречие, <br>рассуждая о нём вслух. Среди тех, кто думал <br>молча, наблюдался пик стресса.</p>
+      <span class="t16 at study-n" style="--x:473;--y:628" aria-hidden="true">02</span>
+      <img class="study-logo" src="img/logo-mdpi.png?v=2" alt="MDPI" style="--l:756;--t:297.5;--w:52;--h:34">
+    </article>
+    <article class="study" style="--l:815;--w:323">
+      <p role="img" aria-label="200+"><span class="big at" style="--x:831;--y:426">200</span><span class="big sup at" style="--x:989.8;--y:386.3">+</span></p>
+      <p class="t16 at" style="--x:831;--y:557">человек, которые выговорили худшее вслух, <br>и через месяц были более довольны <br>жизнью, чем те, кто «варился» молча.</p>
+      <span class="t16 at study-n" style="--x:823;--y:628" aria-hidden="true">03</span>
+      <img class="study-logo" src="img/logo-apa.png?v=2" alt="American Psychological Association" style="--l:1052.5;--t:303;--w:78;--h:30.5">
+    </article>
+    <i class="vline" style="--l:142"></i><i class="vline" style="--l:465"></i><i class="vline" style="--l:815"></i><i class="vline" style="--l:1138"></i>
+  </section>
+
+  <section class="screen layer" id="contexts" data-frame="../выгрузка апдейты/экран с усами">
+    <canvas class="whiskers" aria-hidden="true"></canvas>
+    <h2><img class="pic" src="img/h-contexts.svg?v=2" alt="Ты говоришь вслух чаще, чем замечаешь" style="--l:440;--t:367;--w:401;--h:99"></h2>
+    <!-- порядок карточек = порядок усов в js/whiskers.js: слева сверху вниз, потом справа -->
+    <ul class="notes">
+      <li class="note"><p>…сегодня вышла без наушников. оказывается, у нас во дворе кто-то каждое утро играет на пианино…</p><p class="note-meta"><span>идет запись</span><time>08:12 AM</time></p></li>
+      <li class="note"><p>…мне сейчас снился сон, где я вижу себя ребенком. на мне то красное платьишко в розочку, которое…</p><p class="note-meta"><span>идет запись</span><time>03:41 AM</time></p></li>
+      <li class="note"><p>…запомни идею: выставка, где картины можно только слушать. пока не знаю как, но это точно оно…</p><p class="note-meta"><span>идет запись</span><time>11:05 AM</time></p></li>
+      <li class="note"><p>…бабушкин рецепт, пока помню. два стакана муки, стакан кефира, а соль она всегда сыпала на глаз…</p><p class="note-meta"><span>идет запись</span><time>06:40 PM</time></p></li>
+      <li class="note"><p>…ты тёплый. ладно, слушай, что сегодня было. я наконец ей позвонила, и мы проговорили два часа…</p><p class="note-meta"><span>идет запись</span><time>10:50 PM</time></p></li>
+      <li class="note"><p>…репетирую тост для Кати. мы познакомились в очереди, и ты отдала мне последний пирожок с вишней…</p><p class="note-meta"><span>идет запись</span><time>01:15 PM</time></p></li>
+      <li class="note"><p>…купила арбуз, еле донесла. он звенит, если постучать. послушай, правда же, звенит, как надо…</p><p class="note-meta"><span>идет запись</span><time>02:30 PM</time></p></li>
+      <li class="note"><p>…кажется, я поняла, чем закончить рассказ. героиня просто открывает окно и слышит весь двор…</p><p class="note-meta"><span>идет запись</span><time>09:47 PM</time></p></li>
+      <li class="note"><p>…мы с папой чиним велосипед. он говорит, что цепь надо слушать, тогда сразу ясно, где скрипит…</p><p class="note-meta"><span>идет запись</span><time>12:05 PM</time></p></li>
+      <li class="note"><p>…первый снег! стою на балконе в тапочках, шёпотом, чтобы никого не будить. так тихо стало…</p><p class="note-meta"><span>идет запись</span><time>05:32 AM</time></p></li>
+      <li class="note"><p>…иду по набережной, свет такой, что снимать бесполезно. лучше просто расскажу тебе, как тут…</p><p class="note-meta"><span>идет запись</span><time>05:48 PM</time></p></li>
+      <li class="note"><p>…так, план на день. сначала созвон, потом дописать вступление, потом гулять. нет, гулять первым…</p><p class="note-meta"><span>идет запись</span><time>09:20 AM</time></p></li>
+      <li class="note"><p>…он сегодня сказал первое слово. мы спорим, «дай» это было или «да», но я хочу это запомнить…</p><p class="note-meta"><span>идет запись</span><time>07:55 PM</time></p></li>
+      <li class="note"><p>…проговорю ещё раз, пока всё понятно. если начать с конца, то глава складывается сама собой…</p><p class="note-meta"><span>идет запись</span><time>03:30 PM</time></p></li>
+      <li class="note"><p>…какой концерт, в ушах до сих пор звенит. на третьей песне весь зал пел без музыки, и я тоже…</p><p class="note-meta"><span>идет запись</span><time>11:20 PM</time></p></li>
+      <li class="note"><p>…не сплю, потому что придумала, куда поедем летом. маленький город у моря, и туда ходит поезд…</p><p class="note-meta"><span>идет запись</span><time>12:26 AM</time></p></li>
+      <li class="note"><p>…запомни мелодию, пока не убежала. на-на-на, потом вверх, и ещё раз. завтра подберу на гитаре…</p><p class="note-meta"><span>идет запись</span><time>10:18 PM</time></p></li>
+      <li class="note"><p>…третий месяц учу итальянский. сегодня сама заказала кофе, и меня поняли с первого раза…</p><p class="note-meta"><span>идет запись</span><time>08:55 AM</time></p></li>
+      <li class="note"><p>…спасибо этому дню за запах хлеба, за длинный свет в окне и за то, что мы никуда не спешили…</p><p class="note-meta"><span>идет запись</span><time>07:20 PM</time></p></li>
+      <li class="note"><p>…кот опять пришёл слушать, как я рассказываю. сидит, моргает и, по-моему, со всем согласен…</p><p class="note-meta"><span>идет запись</span><time>04:44 PM</time></p></li>
+    </ul>
+  </section>
+
+  </div></div>
+
+  <!-- Видео уменьшается за 500 px макета прокрутки (js/video.js), затем под ним стоит текст.
+       .shot — точки сверки: фрейм 5 в начале, фрейм 6 в конце -->
+  <section class="film" id="video">
+    <i class="shot" data-frame="5" style="--s:0"></i><i class="shot" data-frame="6" style="--s:500"></i>
+    <!-- монтаж собирает video/montage/cut.py; запускает и останавливает js/video.js -->
+    <div class="film-box" data-dark><video src="video/tet-a.mp4?v=1" poster="video/tet-a.jpg?v=1" muted loop playsinline preload="auto" aria-label="Один день с tet-a: кот, гирлянда из листьев, домик из простыней, снег за окном"></video></div>
+    <div class="film-text" id="device">
+      <p class="t16 wide at film-lead" style="--x:465;--y:383">tet-&#8288;a <span class="film-gap"></span><img class="film-logo" src="img/logo-beige.svg?v=2" alt=""> помещается в ладонь и живёт там, где ты <br>обычно остаёшься наедине с мыслями.</p>
+      <p class="t16 wide at " style="--x:465;--y:443"><span class="film-tight">ты размышляешь вслух, а tet-&#8288;a отвечает по-своему:</span> <br>теплеет, светится и мурчит в тон твоего голоса. <br>tet-&#8288;a не живое существо, но старается им стать. <br>он привязывается и всё более чутко различает <br>оттенки твоей речи.</p>
+      <p class="t16 wide at " style="--x:465;--y:563">одно касание — и он запишет мысль. или сохранит <br>последнюю минуту, если что-то важное уже про<span class="hy">-</span><br>звучало. а если просто хочется выговориться, <br>держи его в руке: такие разговоры tet-&#8288;a <br>не запоминает.</p>
+      <img class="film-icon" style="--x:465" src="img/icon_temp.png?v=2" alt="тепло"><img class="film-icon" style="--x:525" src="img/icon_warm.png?v=2" alt="свет"><img class="film-icon" style="--x:585" src="img/icon_haptic.png?v=2" alt="вибрация">
+    </div>
+  </section>
+  <!-- сцена: ключи сменяются приложением -->
+  <div class="stage"><div class="stage-pin">
+  <section class="screen layer" id="colors" data-frame="7">
+    <p class="t16 wide at" style="--x:465;--y:167">у каждого tet-&#8288;a есть свои отличительные признаки, <br>как веснушки — их нельзя «предугадать». однако <br>цвет корпуса поддаётся выбору:</p>
+    <div class="keys">
+      <canvas aria-hidden="true"></canvas>
+      <!-- цвета временные; порядок и формы — в js/keys.js. Без 3D кнопки видны как обычный список -->
+      <div class="keys-list" role="group" aria-label="Цвет корпуса">
+        <button type="button" data-color="pink">розовый</button>
+        <button type="button" data-color="chocolate">шоколад</button>
+        <button type="button" data-color="steel">сталь</button>
+        <button type="button" data-color="beetle">майский жук</button>
+      </div>
+      <p class="keys-name t16 wide" aria-live="polite"></p>
+    </div>
+    <!-- четыре корпуса друг на друге, крышка у всех на одном месте; сборка картинок — runway-refs/keys/src/finish.py -->
+    <div class="body-stub" data-color="pink">
+      <img src="img/body-steel.jpg?v=3" data-color="steel" alt="tet-a, хромовая крышка и холодный ледяной камень" draggable="false">
+      <img src="img/body-pink.jpg?v=1" data-color="pink" alt="tet-a, прозрачная розовая крышка и ледяной камень" draggable="false">
+      <img src="img/body-beetle.jpg?v=1" data-color="beetle" alt="tet-a, изумрудная крышка с золотистым отливом и зеленоватый камень" draggable="false">
+      <img src="img/body-chocolate.jpg?v=1" data-color="chocolate" alt="tet-a, почти чёрная шоколадная крышка и медовый камень" draggable="false">
+    </div>
+  </section>
+
+  <section class="screen layer" id="app" data-frame="mobile-features">
+    <h2 class="h1 app-h" aria-label="Вся память — в телефоне"><span class="at" style="--x:350.2;--y:175">Вся</span><span class="at" style="--x:452.6;--y:175">память</span><span class="at" style="--x:620.4;--y:175">—</span><i class="wrap"></i><span class="at" style="--x:670.5;--y:175">в</span><span class="at" style="--x:723.4;--y:175">телефоне</span></h2>
+    <!-- лента едет сама (js/app.js), копия ряда добавляется скриптом -->
+    <div class="app-row" tabindex="0" role="group" aria-label="Что умеет приложение">
+      <ul class="app-set">
+        <li class="app-card"><img src="img/app-1.png?v=2" alt="экран календаря" draggable="false"><h3 class="h1 app-title">Поиск</h3><p class="t16">Ищи заметки так, как вспоминаешь: по <br>месту, человеку или обрывку фразы. <br>А если помнишь день — открой календарь.</p></li>
+        <li class="app-card"><img src="img/app-2.png?v=2" alt="подборки «Домашнее» и «Планы на лето»" draggable="false"><h3 class="h1 app-title">Подборки</h3><p class="t16">Складывай голоса по темам или людям. <br>Речь близких tet-&#8288;a со временем распознаёт <br>и собирает сам.</p></li>
+        <li class="app-card"><img src="img/app-3.png?v=2" alt="плеер с цветными отрезками на дорожке" draggable="false"><h3 class="h1 app-title">Твои тона</h3><p class="t16">Цвет на дорожке показывает эмоцию <br>в голосе — находи нужное место сразу, <br>без перемотки.</p></li>
+        <li class="app-card"><img src="img/app-4.png?v=2" alt="расшифровка записи текстом" draggable="false"><h3 class="h1 app-title">Расшифровка</h3><p class="t16">Всё сказанное есть и текстом. Прочитай, <br>если слушать себя пока непривычно.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  </div></div>
+
+  <!-- пучки растут по скроллу, экран держится на месте: js/archive.js -->
+  <section class="archive" id="archive">
+    <div class="archive-stage" data-frame="../выгрузка апдейты/экран с архивом">
+      <h2 class="t18 at" style="--x:615;--y:176">Со временем звуки формируют целый архив <br>— и ты можешь проследить, как менялась <br>твоя жизнь в переломные моменты:</h2>
+      <div class="archive-words"><div class="archive-scene"></div></div>
+      <svg class="archive-lines" aria-hidden="true"></svg>
+    </div>
+  </section>
+
+  <section class="screen" id="privacy" data-frame="../выгрузка апдейты/экран с приватностью">
+    <h2><picture><source media="(max-width:960px),(max-width:1100px) and (orientation:portrait)" srcset="img/h-privacy-phone.svg?v=1"><img class="pic" src="img/h-privacy.svg?v=2" alt="Всё, что ты говоришь вслух при tet-a, остаётся только между вами" style="--l:93;--t:158.5;--w:1096;--h:99"></picture></h2>
+    <p class="t18 at" style="--x:615;--y:305">Записи видишь только ты. Мы их не слушаем, <br>никому не передаём и не учим на них <br>нейросети. А если захочешь что-то удалить, <br>оно удалится насовсем: без корзины и без <br>копий у нас.</p>
+    <p class="t18 at privacy-more" style="--x:615;--y:452">Когда ты просто выговариваешься, tet-&#8288;a <br>ничего не сохраняет. Он держит в памяти <br>только последнюю минуту, и её тут же <br>стирает следующая. В архив попадает лишь <br>то, что ты сама решишь оставить: осмыслен<span class="hy">-</span><br>ным касанием, а не по умолчанию.</p>
+    <svg class="pic privacy-lock" viewBox="0 0 216 216" aria-hidden="true" style="--l:615;--t:599;--w:54;--h:54"><rect width="216" height="216" rx="16" fill="#f7f7f7"/><path d="M136.036 104.318H133.145V93.7179C133.145 79.8757 121.844 68.5742 108.002 68.5742C94.1595 68.5742 82.858 79.8757 82.858 93.7179V104.318H79.9669C78.0396 104.318 76.375 105.895 76.375 107.91V143.83C76.375 145.757 77.952 147.422 79.9669 147.422H136.036C137.964 147.422 139.628 145.845 139.628 143.83V107.91C139.628 105.983 138.051 104.318 136.036 104.318ZM93.0206 93.7179C93.0206 85.4827 99.7665 78.7368 108.002 78.7368C116.237 78.7368 122.983 85.4827 122.983 93.7179V104.318H93.0206V93.7179ZM111.681 127.272V134.894C111.681 136.909 110.017 138.573 108.002 138.573C105.987 138.573 104.322 136.909 104.322 134.894V127.272C102.658 126.133 101.519 124.118 101.519 121.928C101.519 118.336 104.41 115.445 108.002 115.445C111.594 115.445 114.485 118.336 114.485 121.928C114.485 124.206 113.346 126.133 111.681 127.272Z"/></svg>
+  </section>
+
+  <section class="screen" id="faq" data-frame="11">
+    <h2 class="h1 mid" style="--y:200">Часто задаваемые вопросы</h2>
+    <p class="t18 mid" style="--y:245">Не можешь найти ответ на свой вопрос? <br>Пиши нам на почту <a class="mail" href="mailto:teta.ai@gmail.com">teta.ai@gmail.com</a></p>
+    <ul class="faq">
+      <li><button class="t18" type="button" aria-expanded="false" aria-controls="answer-1"><span>Чем tet-&#8288;a отличается от диктофона и AI-&#8288;помощников?</span></button><p class="answer" id="answer-1">Диктофон просто пишет, помощник сразу даёт советы. tet-&#8288;a слушает и откликается теплом, светом и урчанием. А важное сохраняет так, чтобы потом нашлось.</p></li>
+      <li><button class="t18" type="button" aria-expanded="false" aria-controls="answer-2"><span>Он всё время меня слушает?</span></button><p class="answer" id="answer-2">Он помнит только последнюю минуту и постоянно стирает её новой. В архив запись попадёт, если ты сама об этом попросишь.</p></li>
+      <li><button class="t18" type="button" aria-expanded="false" aria-controls="answer-3"><span>А если я не привыкла говорить вслух?</span></button><p class="answer" id="answer-3">Первые минуты бывает неловко, это нормально. Начни с ерунды: что видишь в окне, что было на обед. Дальше обычно идёт само.</p></li>
+      <li><button class="t18" type="button" aria-expanded="false" aria-controls="answer-4"><span>Можно записывать других людей?</span></button><p class="answer" id="answer-4">Можно, если они не против. Предупреди заранее: бабушкина история от этого хуже не станет.</p></li>
+      <li><button class="t18" type="button" aria-expanded="false" aria-controls="answer-5"><span>Когда он выйдет и сколько будет стоить?</span></button><p class="answer" id="answer-5">Пока не знаем точно. Оставь почту в предзаказе, и мы напишем тебе, когда всё решится.</p></li>
+    </ul>
+  </section>
+
+  <section class="screen" id="footer" data-frame="12">
+    <img class="pic footer-photo" src="img/footer.jpg?v=1" alt="Четыре tet-a на глянцевом столе: зелёный, хромовый, розовый на белой подставке и шоколадный" loading="lazy" style="--l:16;--t:182;--w:1248;--h:568">
+    <i class="footer-dark l" data-dark></i><i class="footer-dark r" data-dark></i>
+    <h2><picture><source media="(max-width:960px),(max-width:1100px) and (orientation:portrait)" srcset="img/h-footer-phone.svg?v=1"><img class="pic" src="img/h-footer.svg?v=1" alt="Тебе есть, что себе рассказать" style="--l:298;--t:615.5;--w:684;--h:50"></picture></h2>
+    <p class="t16 at" style="--x:240;--y:820">AI-компаньон для аудиальных воспоминаний</p>
+  </section>
+
+  <div class="preorder">
+    <div class="preorder-cta" data-invert><button class="cta" type="button" aria-expanded="false" aria-controls="order">(ПРЕДЗАКАЗ)</button></div>
+    <div class="order" id="order" role="group" aria-label="Предзаказ">
+      <i class="order-spark"></i>
+      <form novalidate>
+        <h2>Напишем, когда <br>tet-&#8288;a будет готов.</h2>
+        <label class="order-mail"><input type="email" name="email" placeholder="Твоя почта" aria-label="Твоя почта" aria-describedby="order-error" autocomplete="email" spellcheck="false"></label>
+        <p class="order-error" id="order-error" role="alert">Кажется, в адресе опечатка.</p>
+        <label class="order-test"><input type="checkbox" name="test">Хочу раньше всех попробовать <br>приложение.</label>
+        <button class="order-send" type="submit">(отправить)</button>
+      </form>
+      <div class="order-done" tabindex="-1"><h2>Заявка принята.</h2><p>Когда tet-&#8288;a будет готов, пришлём письмо на <b class="order-to">твою почту</b>.</p></div>
+    </div>
+  </div>
+</main>
+<!-- ссылки на соцсети добавим, когда будут адреса -->
+<div class="bar" data-invert>
+  <span class="t16" style="--x:16">©2026 TET-A</span>
+  <a class="t16" style="--x:1045">Telegram</a>
+  <a class="t16" style="--x:1123">Instagram</a>
+  <a class="t16" style="--x:1206">Pinterest</a>
+</div>
+<script src="js/stage.js?v=5"></script>
+<script src="js/video.js?v=4"></script>
+<script src="js/ui.js?v=3"></script>
+<script src="js/order.js?v=3"></script>
+<script src="js/nav.js?v=4"></script>
+<script src="js/hero.js?v=4"></script>
+<script src="js/whiskers.js?v=3"></script>
+<script type="module" src="js/keys.js?v=5"></script>
+<script src="js/app.js?v=4"></script>
+<script src="js/archive.js?v=5"></script>
+<script src="js/privacy.js?v=3"></script>
+<script src="js/faq.js?v=3"></script>
+<script src="js/phone.js?v=2"></script>
+<script src="js/overlay.js?v=4"></script>
+</body>
+</html>

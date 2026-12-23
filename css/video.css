@@ -1,0 +1,12 @@
+/* Видео и текст о девайсе */
+/* текст и иконки ниже 1133 заходят на следующий блок, как в макете */
+.film{position:relative;height:calc(1133 * var(--u))}
+.film-box{position:absolute;left:calc(16 * var(--u));top:calc(16 * var(--u));width:calc(1248 * var(--u));height:calc(734 * var(--u));background:var(--black);overflow:hidden;transform-origin:50% 100%;will-change:transform}
+.film-box video{display:block;width:100%;height:100%;object-fit:cover}
+.film-text{position:absolute;left:0;top:calc(500 * var(--u));width:100%;height:calc(832 * var(--u))}
+.film-lead{font-weight:700}
+.film-gap{display:inline-block;width:calc(19.8 * var(--u))}
+.film-logo{position:absolute;left:calc(38.9 * var(--u));top:calc(-3.8 * var(--u));width:calc(16.07 * var(--u));height:calc(28.93 * var(--u))}
+.film-tight{letter-spacing:.005em}
+.film-icon{position:absolute;left:calc(var(--x) * var(--u));top:calc(675 * var(--u));width:calc(54 * var(--u));height:calc(54 * var(--u))}
+.shot{position:absolute;left:0;top:calc(var(--s) * var(--u));width:100%;height:calc(832 * var(--u));pointer-events:none}

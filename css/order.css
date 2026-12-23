@@ -1,0 +1,36 @@
+/* Окошко предзаказа: карточка над кнопкой, того же рода, что записи у усов. Поведение — js/order.js */
+.order{position:absolute;left:calc(478 * var(--u));bottom:calc(100% + 6 * var(--u));width:calc(324 * var(--u));padding:calc(17 * var(--u)) calc(16 * var(--u)) calc(19 * var(--u));
+  border:max(1px,var(--u)) solid var(--line);border-radius:calc(4 * var(--u));background:var(--note);color:var(--ink);isolation:isolate;
+  font:500 calc(16 * var(--u))/calc(20 * var(--u)) "TT Commons Pro";font-stretch:90%;letter-spacing:.005em;
+  opacity:0;visibility:hidden;transform:translateY(calc(12 * var(--u)));pointer-events:none;
+  transition:opacity .2s ease,transform .4s cubic-bezier(.16,.8,.2,1),visibility 0s .2s}
+.preorder.open .order{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition-delay:0s}
+/* мостик: по пути от кнопки к карточке окошко не закрывается */
+.order::after{content:"";position:absolute;left:0;right:0;top:100%;height:calc(10 * var(--u))}
+/* розовый квадратик и свет, как у карточек с усами: здесь растут от кнопки */
+.order-spark{position:absolute;z-index:-1;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.order-spark::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(70 * var(--u));background:radial-gradient(ellipse calc(86 * var(--u)) calc(44 * var(--u)) at 50% 100%,#eb93ff 4%,rgb(235 147 255/0));transform:scale(.05,.2);transform-origin:50% 100%;opacity:0;transition:transform .3s ease,opacity .2s ease}
+.preorder.open .order-spark::before{transform:none;opacity:.8;transition:transform .9s cubic-bezier(.16,.8,.2,1) .1s,opacity .4s ease .1s}
+.order::before{content:"";position:absolute;left:calc(50% - 3.75 * var(--u));bottom:calc(-4.25 * var(--u));width:calc(7.5 * var(--u));height:calc(7.5 * var(--u));background:#eb93ff}
+
+.order h2{font:400 calc(28 * var(--u))/calc(30 * var(--u)) "Kommuna";letter-spacing:-.06em;color:var(--black)}
+.order-mail{display:block;margin-top:calc(16 * var(--u))}
+.order-mail input{display:block;width:100%;height:calc(36 * var(--u));padding:0;border:0;border-bottom:max(1px,var(--u)) solid var(--line);border-radius:0;outline:0;background:none;color:var(--ink);caret-color:var(--pink);
+  font:600 calc(18 * var(--u))/calc(23 * var(--u)) "TT Commons Pro";font-stretch:90%;letter-spacing:.01em;transition:border-color .2s,box-shadow .2s}
+.order-mail input::placeholder{color:var(--num);opacity:1}
+.order-mail input:focus{border-color:var(--pink);box-shadow:0 max(1px,calc(.5 * var(--u))) 0 var(--pink)}
+.order-error{display:none;margin-top:calc(6 * var(--u))}
+.order.wrong .order-error{display:block}
+.order.wrong input{border-color:var(--ink)}
+.order-test{position:relative;display:block;margin-top:calc(14 * var(--u));padding-left:calc(24 * var(--u));cursor:pointer;font-size:calc(18 * var(--u));line-height:calc(23 * var(--u));letter-spacing:.01em}
+.order-test input{appearance:none;position:absolute;left:0;top:calc(4 * var(--u));width:calc(14 * var(--u));height:calc(14 * var(--u));margin:0;border:max(1px,var(--u)) solid var(--line);background:#fff;cursor:pointer;transition:background-color .15s,border-color .15s}
+.order-test input:checked{background:var(--pink);border-color:var(--pink);box-shadow:inset 0 0 0 calc(2 * var(--u)) #fff}
+.order-test input:focus-visible{outline-offset:2px}
+.order-send{display:block;margin:calc(14 * var(--u)) 0 0 calc(-3 * var(--u));font:400 calc(28 * var(--u))/calc(32 * var(--u)) "Kommuna"!important;letter-spacing:-.06em!important;color:var(--black);transition:color .2s}
+.order-send:hover{color:var(--pink)}
+.order-done{display:none;outline:0}
+.order.sent>form{display:none}
+.order.sent>.order-done{display:block}
+.order-done p{margin-top:calc(8 * var(--u));overflow-wrap:anywhere}
+.order-to{font-weight:600}
+@media (prefers-reduced-motion:reduce){.order,.order-spark::before{transition:none!important;transform:none}}

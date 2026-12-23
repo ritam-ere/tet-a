@@ -1,0 +1,13 @@
+/* Первый экран: ровно в высоту окна, тексты отсчитываются от его нижнего края */
+.hero{position:relative;height:100vh;overflow:hidden}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 80%;background:var(--plate)}
+.hero-sky{position:absolute;left:0;right:0;top:0;height:calc(90 * var(--u));pointer-events:none}
+.hero-dock{position:absolute;left:0;right:0;bottom:0;height:calc(832 * var(--u))}
+.hero-dot{position:absolute;left:calc(935 * var(--u));top:calc(733 * var(--u));width:calc(10 * var(--u));height:calc(10 * var(--u));border-radius:50%;background:var(--black)}
+
+/* внизу по очереди: name — T E T · A, order — (ПРЕДЗАКАЗ). Одно успевает погаснуть, потом проявляется другое */
+.hero-name,.preorder{transition:opacity .4s ease .3s,visibility 0s .3s}
+[data-hero=order] .hero-name,
+[data-hero=name] .preorder{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+@media (prefers-reduced-motion:reduce){.hero-name,.preorder{transition:none!important}}
+em.big{font-style:italic}
